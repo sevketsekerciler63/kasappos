@@ -1,0 +1,204 @@
+﻿<Window x:Class="KasapPOS.WPF.Views.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ürün Bilgileri"
+        Height="720" Width="650"
+        MinHeight="600" MinWidth="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#F4EFE6"
+        xmlns:views="clr-namespace:KasapPOS.WPF.Views">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock x:Name="TitleText" Text="Yeni Ürün" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Zorunlu alanlar (*) doldurulmalıdır. Boş barkod otomatik oluşturulur."
+                       Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,8,0">
+                <Label Content="Ürün Adı *" Style="{StaticResource ModernLabel}" />
+                <TextBox x:Name="TxtName" Text="{Binding Product.Name, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="38" />
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <Label Content="Kategori *" Style="{StaticResource ModernLabel}" />
+                        <ComboBox ItemsSource="{Binding Categories}"
+                                  DisplayMemberPath="Name"
+                                  SelectedValuePath="Id"
+                                  SelectedValue="{Binding Product.CategoryId, Mode=TwoWay}"
+                                  Style="{StaticResource ModernComboBox}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                        <Label Content="Birim *" Style="{StaticResource ModernLabel}" />
+                        <ComboBox ItemsSource="{Binding Units}"
+                                  DisplayMemberPath="Name"
+                                  SelectedValuePath="Value"
+                                  SelectedValue="{Binding Product.Unit, Mode=TwoWay}"
+                                  Style="{StaticResource ModernComboBox}" />
+                    </StackPanel>
+                </Grid>
+
+                <Label Content="Barkod (EAN-13)" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtBarcode" Grid.Column="0"
+                             Text="{Binding Product.Barcode, UpdateSourceTrigger=PropertyChanged}"
+                             TextChanged="BarcodeTextChanged"
+                             Style="{StaticResource ModernTextBox}" Height="38" />
+                    <Button Grid.Column="1" Content="Barkod Üret" Click="GenerateBarcode_Click"
+                            Style="{StaticResource ModernButton.Outline}" Height="38" Width="120"
+                            Margin="8,0,0,0" />
+                </Grid>
+
+                <Border Background="#F2EADF" BorderBrush="#E3D8C8" BorderThickness="1"
+                        CornerRadius="8" Padding="10" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="White" BorderBrush="#D8CCBC"
+                                BorderThickness="1" CornerRadius="4" Padding="8,6">
+                            <StackPanel>
+                                <Grid Height="52">
+                                    <TextBlock x:Name="TxtBarcodePlaceholder" Text="Barkod görseli"
+                                               FontSize="11" Foreground="#A99A8B"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image x:Name="BarcodePreviewImage" Height="52" Stretch="Fill"
+                                           Visibility="Collapsed"
+                                           AutomationProperties.AutomationId="ImgBarcodePreview" />
+                                </Grid>
+                                <TextBlock x:Name="TxtBarcodePreviewText" FontSize="11"
+                                           Foreground="#4A4038" HorizontalAlignment="Center"
+                                           Margin="0,4,0,0"
+                                           AutomationProperties.AutomationId="TxtBarcodePreview" />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtBarcodeStatus" FontSize="12" FontWeight="SemiBold"
+                                       Text="Barkod boş"
+                                       AutomationProperties.AutomationId="TxtBarcodeStatus" />
+                            <TextBlock x:Name="TxtBarcodeHint" Style="{StaticResource MutedText}"
+                                       TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="Boş bırakılırsa geçerli bir EAN-13 barkod otomatik üretilir."
+                           Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <Label Content="Ürün Kodu" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.ProductCode, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                        <Label Content="PLU / Terazi Kodu" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.PLUCode, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <Label Content="Alış Fiyatı (₺)" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.PurchasePrice, UpdateSourceTrigger=LostFocus}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="4,0,8,0">
+                        <Label Content="Satış Fiyatı (₺) *" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.SalesPrice, UpdateSourceTrigger=LostFocus}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                        <Label Content="KDV Oranı (%) *" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.VatRate, UpdateSourceTrigger=LostFocus}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="KDV oranı satış fiyatına dahildir. Örnek: %1, %10, %20."
+                           Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <Label Content="Stok Miktarı" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.StockQuantity, UpdateSourceTrigger=LostFocus}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                        <Label Content="Kritik Stok Seviyesi" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.MinStockLevel, UpdateSourceTrigger=LostFocus}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <Label Content="Raf Ömrü (gün)" Style="{StaticResource ModernLabel}" />
+                        <TextBox x:Name="TxtShelfLife"
+                                 Text="{Binding Product.ShelfLifeDays, UpdateSourceTrigger=LostFocus}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                        <Label Content="İçerik / Bileşenler" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Product.Ingredients, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource ModernTextBox}" Height="38" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Raf ömrü etikette son tüketim tarihi önerisi olarak kullanılır. İçerik bilgisi etiket üzerinde görünür."
+                           Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+
+                <Label Content="Açıklama" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                <TextBox Text="{Binding Product.Description, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="70"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" />
+
+                <CheckBox Content="Ürün aktif (satışta görünsün)"
+                          IsChecked="{Binding Product.IsActive, Mode=TwoWay}"
+                          Margin="0,12,0,0" Foreground="#4A4038" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="SaveButton" Content="Kaydet" Click="Save_Click"
+                    Style="{StaticResource ModernButton}" Height="40" Width="120" />
+            <Button Content="Vazgeç" Click="Cancel_Click"
+                    Style="{StaticResource ModernButton.Outline}" Height="40" Width="100" Margin="10,0,0,0" />
+        </StackPanel>
+        <views:ToastHost Grid.RowSpan="99" Grid.ColumnSpan="99" Panel.ZIndex="99" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,56,10,0" Width="372" />
+</Grid>
+</Window>

@@ -1,0 +1,191 @@
+﻿<UserControl x:Class="KasapPOS.WPF.Views.DashboardView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="#F4EFE6" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="CSV Dışa Aktar" Command="{Binding ExportCommand}" Style="{StaticResource ModernButton.Outline}" Height="36" Width="120" Margin="0,0,8,0" />
+                    <Button Content="Yenile" Command="{Binding RefreshCommand}" Style="{StaticResource ModernButton.Outline}" Height="36" Width="90" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Raporlar ve Kontrol Paneli" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="{Binding TodaySummary}" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="14">
+            <StackPanel>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="Filtrele" Command="{Binding ApplyFilterCommand}" Style="{StaticResource ModernButton}" Height="36" Width="90" Margin="8,0,0,0" />
+                        <Button Content="Bugün" Command="{Binding TodayCommand}" Style="{StaticResource ModernButton.Outline}" Height="36" Width="80" Margin="8,0,0,0" />
+                        <Button Content="Bu Ay" Command="{Binding ThisMonthCommand}" Style="{StaticResource ModernButton.Outline}" Height="36" Width="80" Margin="8,0,0,0" />
+                        <Button Content="Tümü" ToolTip="Tüm zamanlar; tarihi bilinmeyen eski iadeler dahil" Command="{Binding AllTimeCommand}" Style="{StaticResource ModernButton.Outline}" Height="36" Width="64" Margin="8,0,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel Margin="0,0,10,0">
+                            <Label Content="Başlangıç" Style="{StaticResource ModernLabel}" Margin="0,0,0,3" />
+                            <DatePicker SelectedDate="{Binding StartDate}" Width="135" Height="32" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,0">
+                            <Label Content="Bitiş" Style="{StaticResource ModernLabel}" Margin="0,0,0,3" />
+                            <DatePicker SelectedDate="{Binding EndDate}" Width="135" Height="32" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+                <TextBlock Text="{Binding PeriodSummary}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                <TextBlock Text="{Binding HistoryWarning}" TextWrapping="Wrap" Foreground="#8A5514" Margin="0,6,0,0" Visibility="{Binding HasHistoryWarning, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+        </Border>
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="#241F1B" CornerRadius="12" Padding="16" Margin="0,0,5,0">
+                <StackPanel>
+                    <TextBlock Text="Toplam Ürün" FontSize="11" Foreground="#D8CCBC" />
+                    <TextBlock Text="{Binding TotalProducts}" FontSize="26" FontWeight="Bold" Foreground="White" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="#1e293b" CornerRadius="12" Padding="16" Margin="5,0,5,0">
+                <StackPanel>
+                    <TextBlock Text="Dönem Satış Adedi" FontSize="11" Foreground="#D8CCBC" />
+                    <TextBlock Text="{Binding PeriodSalesCount}" FontSize="26" FontWeight="Bold" Foreground="White" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="#4A4038" CornerRadius="12" Padding="16" Margin="5,0,5,0">
+                <StackPanel>
+                    <TextBlock Text="Dönem Net Tutarı" FontSize="11" Foreground="#D8CCBC" />
+                    <TextBlock Text="{Binding PeriodRevenue, StringFormat={}{0:N2} ₺}" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="3" Background="#6E2230" CornerRadius="12" Padding="16" Margin="5,0,5,0">
+                <StackPanel>
+                    <TextBlock Text="Dönem KDV" FontSize="11" Foreground="#ccfbf1" />
+                    <TextBlock Text="{Binding PeriodTax, StringFormat={}{0:N2} ₺}" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="4" Background="#A3312C" CornerRadius="12" Padding="16" Margin="5,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Düşük Stok Uyarısı" FontSize="11" Foreground="#F8E4E1" />
+                    <TextBlock Text="{Binding LowStockCount}" FontSize="26" FontWeight="Bold" Foreground="White" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.3*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <!-- Son satışlar -->
+                    <Border Style="{StaticResource Card}" Padding="0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Padding="16,14" BorderBrush="#E3D8C8" BorderThickness="0,0,0,1">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding DateRangeText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                    <TextBlock Text="Dönem hareketleri" Style="{StaticResource SectionTitle}" />
+                                </DockPanel>
+                            </Border>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding RecentSales}" IsReadOnly="True" Height="270" Margin="0,4,0,0">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="İşlem Tarihi" Binding="{Binding DateText}" Width="145" MinWidth="145" />
+                                    <DataGridTextColumn Header="İşlem" Binding="{Binding StatusText}" Width="110" MinWidth="110" ElementStyle="{StaticResource TableText}" />
+                                    <DataGridTextColumn Header="Tutar" Binding="{Binding Total, StringFormat={}{0:N2} ₺}" Width="100" MinWidth="100" />
+                                    <DataGridTextColumn Header="Fiş No" Binding="{Binding SaleNumber}" Width="160" MinWidth="160" />
+                                    <DataGridTextColumn Header="Müşteri" Binding="{Binding CustomerName}" Width="*" MinWidth="120" />
+                                    <DataGridTextColumn Header="Ödeme" Binding="{Binding PaymentMethodText}" Width="75" MinWidth="75" />
+                                    <DataGridTextColumn Header="KDV" Binding="{Binding Tax, StringFormat={}{0:N2} ₺}" Width="75" MinWidth="75" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock Grid.Row="1" Text="Seçili dönemde satış veya iade hareketi yok." Style="{StaticResource MutedText}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding HasSales, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverse}" />
+                        </Grid>
+                    </Border>
+                    <!-- En çok satılan ürünler -->
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="Net tutara göre ilk 8" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                <TextBlock Text="Ürün net hareketleri" Style="{StaticResource SectionTitle}" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding TopProducts}" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,4">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Revenue, StringFormat={}{0:N2} ₺}" FontSize="12" FontWeight="SemiBold" Foreground="#241F1B" />
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding QuantityText}" FontSize="11" Foreground="#776B5F" Margin="0,0,12,0" />
+                                            <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#4A4038" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Satış ve iadelerin ürün etkisi burada listelenir." Style="{StaticResource MutedText}" Margin="0,6,0,0" Visibility="{Binding HasTopProducts, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverse}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <!-- Ödeme dağılımı -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Satış Yöntemine Göre Net Tutar" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="İade sonrası satış tutarlarıdır. Gerçek tahsilatlar kasa ve cari hareketlerde izlenir." Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <ItemsControl ItemsSource="{Binding PaymentSummaries}" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,10">
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Total, StringFormat={}{0:N2} ₺}" FontSize="12" Foreground="#241F1B" />
+                                                <TextBlock Text="{Binding MethodName}" FontSize="12" FontWeight="SemiBold" Foreground="#4A4038" />
+                                            </DockPanel>
+                                            <ProgressBar Value="{Binding Percent}" Maximum="100" Height="7" Margin="0,4,0,3" Foreground="#6E2230" Background="#F4EFE6" BorderThickness="0" Visibility="{Binding ShowPercent, Converter={StaticResource BoolToVisibility}}" />
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Percent, StringFormat={}{0:N1}%}" Style="{StaticResource MutedText}" Visibility="{Binding ShowPercent, Converter={StaticResource BoolToVisibility}}" />
+                                                <TextBlock Text="{Binding CountText}" Style="{StaticResource MutedText}" />
+                                            </DockPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Seçili dönemde satış veya iade hareketi bulunmuyor." Style="{StaticResource MutedText}" Margin="0,6,0,0" Visibility="{Binding HasPaymentSummaries, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverse}" />
+                        </StackPanel>
+                    </Border>
+                    <!-- Düşük stok -->
+                    <Border Style="{StaticResource Card}" Padding="0" Margin="0,12,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Padding="16,14" BorderBrush="#E3D8C8" BorderThickness="0,0,0,1">
+                                <TextBlock Text="Kritik Stoktaki Ürünler" Style="{StaticResource SectionTitle}" />
+                            </Border>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding LowStockProducts}" IsReadOnly="True" Height="210" Margin="0,4,0,0">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Ürün" Binding="{Binding Name}" Width="*" />
+                                    <DataGridTextColumn Header="Stok" Binding="{Binding StockQuantity, StringFormat=N3}" Width="75" MinWidth="75" />
+                                    <DataGridTextColumn Header="Birim" Binding="{Binding Unit}" Width="55" MinWidth="55" />
+                                    <DataGridTextColumn Header="Kritik" Binding="{Binding MinStockLevel, StringFormat=N3}" Width="70" MinWidth="70" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock Grid.Row="1" Text="Kritik stokta ürün bulunmuyor." Style="{StaticResource MutedText}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding HasLowStock, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverse}" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

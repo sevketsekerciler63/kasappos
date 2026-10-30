@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>KasapPOS.Services</RootNamespace>
+    <AssemblyName>KasapPOS.Services</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KasapPOS.Core\KasapPOS.Core.csproj" />
+    <ProjectReference Include="..\KasapPOS.Data\KasapPOS.Data.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,175 @@
+<Window x:Class="KasapPOS.WPF.Views.LabelPrintWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Etiket Yazdır"
+        Height="760" Width="1060"
+        MinHeight="680" MinWidth="940"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#F4EFE6"
+        xmlns:views="clr-namespace:KasapPOS.WPF.Views">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <DockPanel>
+                <StackPanel>
+                    <TextBlock Text="Raf / Terazi Etiketi" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="Son tüketim tarihli etiketi önizleyin ve yazdırın. Fiyat, ürünün satış fiyatından ve girilen miktardan hesaplanır."
+                               Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,6,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="Etiket Bilgileri" Style="{StaticResource SectionTitle}" />
+
+                        <Border Background="#F2EADF" CornerRadius="8" BorderBrush="#E3D8C8"
+                                BorderThickness="1" Padding="12" Margin="0,10,0,12">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtProductName" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="#241F1B" TextWrapping="Wrap" />
+                                <TextBlock x:Name="TxtProductInfo" Style="{StaticResource MutedText}"
+                                           Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <Label Content="Miktar *" Style="{StaticResource ModernLabel}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtQuantity" Grid.Column="0"
+                                             Text="1" TextChanged="PreviewInput_Changed"
+                                             AutomationProperties.AutomationId="TxtLabelQuantity"
+                                             Style="{StaticResource ModernTextBox}" Height="36" />
+                                    <TextBlock x:Name="TxtUnitLabel" Grid.Column="1" Text="kg"
+                                               VerticalAlignment="Center" Margin="8,0,0,0"
+                                               Foreground="#4A4038" FontSize="12" />
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                <Label Content="Kopya Sayısı *" Style="{StaticResource ModernLabel}" />
+                                <TextBox x:Name="TxtCopies" Text="1"
+                                         AutomationProperties.AutomationId="TxtLabelCopies"
+                                         Style="{StaticResource ModernTextBox}" Height="36" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Label Content="Stok partisi *" Style="{StaticResource ModernLabel}" Margin="0,12,0,4" />
+                        <ComboBox x:Name="CmbLot" DisplayMemberPath="LotNumber" SelectionChanged="Lot_Changed" Style="{StaticResource ModernComboBox}" Height="36" />
+                        <TextBlock x:Name="TxtLotInfo" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                        <Label Content="Partinin Kayıtlı Son Tüketim Tarihi" Style="{StaticResource ModernLabel}" Margin="0,12,0,6" />
+                        <DatePicker x:Name="DpExpiry" Language="tr-TR" SelectedDateChanged="PreviewDate_Changed"
+                                    AutomationProperties.AutomationId="DpLabelExpiry" IsEnabled="False"
+                                    Height="36" VerticalContentAlignment="Center" />
+
+                        <Border x:Name="ShelfLifeWarning" Background="#FBF0DC" BorderBrush="#A4681D"
+                                BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,8,0,0"
+                                Visibility="Collapsed">
+                            <TextBlock Text="Partinin STT bilgisi yoksa etiket basılmaz. Ürün raf ömründen otomatik tarih üretilmez."
+                                       FontSize="11" Foreground="#8A5514" TextWrapping="Wrap" />
+                        </Border>
+
+                        <Border x:Name="BarcodeWarning" Background="#fef2f2" BorderBrush="#A3312C"
+                                BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,8,0,0"
+                                Visibility="Collapsed">
+                            <TextBlock x:Name="TxtBarcodeWarning"
+                                       FontSize="11" Foreground="#991b1b" TextWrapping="Wrap" />
+                        </Border>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <Label Content="Birim Fiyat" Style="{StaticResource ModernLabel}" />
+                                <TextBlock x:Name="TxtUnitPrice" FontSize="15" FontWeight="SemiBold"
+                                           Foreground="#241F1B" Margin="0,6,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                <Label Content="Etiket Tutarı" Style="{StaticResource ModernLabel}" />
+                                <TextBlock x:Name="TxtTotalPrice" FontSize="15" FontWeight="Bold"
+                                           Foreground="#241F1B" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock x:Name="TxtIngredients" Style="{StaticResource MutedText}"
+                                   Margin="0,12,0,0" />
+
+                        <Border Background="#F2EADF" BorderBrush="#E3D8C8" BorderThickness="0,1,0,0"
+                                Padding="0,12,0,0" Margin="0,14,0,0">
+                            <StackPanel>
+                                <Button x:Name="BtnPrintLabel" Content="Etiketi Yazdır" Click="Print_Click"
+                                        AutomationProperties.AutomationId="BtnLabelPrint"
+                                        Style="{StaticResource ModernButton}" Height="42" />
+                                <Button x:Name="BtnSelectLabelPrinter" Content="Yazıcı Seçerek Yazdır" Click="SelectPrinter_Click"
+                                        AutomationProperties.AutomationId="BtnLabelSelectPrinter"
+                                        Style="{StaticResource ModernButton.Outline}" Height="38"
+                                        Margin="0,8,0,0" />
+                                <Button Content="Kapat" Click="Close_Click"
+                                        AutomationProperties.AutomationId="BtnLabelClose"
+                                        Style="{StaticResource ModernButton.Outline}" Height="36"
+                                        Margin="0,8,0,0" />
+                                <TextBlock x:Name="TxtStatus" Style="{StaticResource MutedText}"
+                                           Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBlock x:Name="TxtLabelSize" DockPanel.Dock="Right"
+                                   Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                        <TextBlock Text="Önizleme" Style="{StaticResource SectionTitle}" />
+                    </DockPanel>
+
+                    <Border Grid.Row="1" Background="#E3D8C8" CornerRadius="10" Padding="26">
+                        <Viewbox Stretch="Uniform" MaxWidth="560" MaxHeight="480">
+                            <Border x:Name="PreviewHost" Background="White"
+                                    BorderBrush="#A99A8B" BorderThickness="1" />
+                        </Viewbox>
+                    </Border>
+
+                    <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                        <TextBlock Text="Bu önizleme yazıcı çözünürlüğünden bağımsız olarak vektörel hazırlanır. Barkod, yazıcıda net çıkması için EAN-13 standardında çizilir."
+                                   Style="{StaticResource MutedText}" />
+                        <TextBlock x:Name="TxtBarcodeInfo" FontSize="12" Foreground="#4A4038"
+                                   Margin="0,4,0,0"
+                                   AutomationProperties.AutomationId="TxtLabelBarcodeInfo" />
+                        <TextBlock x:Name="TxtPrinterInfo" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <views:ToastHost Grid.RowSpan="99" Grid.ColumnSpan="99" Panel.ZIndex="99" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,56,10,0" Width="372" />
+</Grid>
+</Window>

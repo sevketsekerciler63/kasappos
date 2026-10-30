@@ -1,0 +1,38 @@
+﻿<Window x:Class="KasapPOS.WPF.Views.LoginWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="KasapPOS - Kullanıcı Girişi" Height="600" Width="980" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#241B18">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.15*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#241B18" Padding="60,0">
+            <StackPanel VerticalAlignment="Center">
+                <Border Background="#F4E3E1" CornerRadius="12" Width="74" Height="74" HorizontalAlignment="Left">
+                    <TextBlock Text="K" FontSize="38" FontWeight="Bold" Foreground="#241F1B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="kasap / POS" FontSize="38" FontWeight="Bold" Foreground="#F1F8F5" Margin="0,28,0,0" />
+                <TextBlock Text="Tezgâhtan kasaya, tek akış." FontSize="17" Foreground="#D8CCBC" Margin="0,8,0,0" />
+                <TextBlock Text="Satış, stok, cari hesap ve raporlarınızı tek ekrandan yönetin." FontSize="14" Foreground="#A7C5BF" TextWrapping="Wrap" Margin="0,22,0,0" MaxWidth="360" HorizontalAlignment="Left" />
+                <Border Background="#3A2C26" CornerRadius="10" Padding="16" Margin="0,32,0,0" MaxWidth="380" HorizontalAlignment="Left">
+                    <StackPanel>
+                        <TextBlock Text="Kendi hesabınızla giriş yapın" FontSize="13" FontWeight="SemiBold" Foreground="#F2EADF" />
+                        <TextBlock Text="Satış ve kasa işlemleri, işlemi yapan kullanıcıyla kaydedilir." FontSize="12" Foreground="#A7C5BF" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Background="#F4EFE6">
+            <StackPanel VerticalAlignment="Center" Margin="60,0">
+                <TextBlock Text="Oturum Aç" FontSize="26" FontWeight="Bold" Foreground="#241F1B" />
+                <TextBlock Text="Devam etmek için kullanıcı bilgilerinizi girin." Foreground="#776B5F" FontSize="13" Margin="0,6,0,26" />
+                <Label Content="Kullanıcı Adı" Style="{StaticResource ModernLabel}" />
+                <TextBox x:Name="TxtUsername" Style="{StaticResource ModernTextBox}" Height="44" FontSize="14" KeyDown="Input_KeyDown" />
+                <Label Content="Parola" Style="{StaticResource ModernLabel}" Margin="0,16,0,6" />
+                <PasswordBox x:Name="TxtPassword" Style="{StaticResource ModernPasswordBox}" Height="44" FontSize="14" KeyDown="Input_KeyDown" />
+                <TextBlock x:Name="TxtError" Foreground="#A3312C" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed" />
+                <Button x:Name="BtnLogin" Content="Giriş Yap" Click="Login_Click" Style="{StaticResource ModernButton}" Height="46" FontSize="15" Margin="0,24,0,0" />
+                <TextBlock Text="İlk kurulumda yönetici hesabını siz oluşturursunuz." Style="{StaticResource MutedText}" Margin="0,16,0,0" />
+                <TextBlock Text="Parolanızı kimseyle paylaşmayın; her kullanıcı için ayrı hesap açın." Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

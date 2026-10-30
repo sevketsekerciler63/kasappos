@@ -1,0 +1,42 @@
+PASS | cash 1.250kg: total, change, stock, payment
+PASS | card sale: total and payment
+PASS | credit + deposit + partial collection
+PASS | insufficient stock rollback
+PASS | missing credit customer rolls back stock and sale
+PASS | full refund restores stock and nets payment to zero
+PASS | cash register separates card and credit from cash
+PASS | mixed payment must reject a one-cent shortage
+PASS | valid mixed payment persists exact cash and card totals
+PASS | mixed payment rejects a one-cent excess
+PASS | mixed payment rejects fractions of a cent
+PASS | unit product rejects fractional quantity
+PASS | inactive customer rejects new credit
+PASS | priced labels for the same product keep separate cart amounts
+PASS | backup creation and integrity verification
+PASS | gram barcode round-trip preserves 1.250kg
+PASS | kg barcode rejects a fractional weight instead of rounding it
+PASS | kg barcode preserves whole kilograms
+PASS | weighed label never falls back to a fixed barcode
+PASS | weighed label requires PLU
+OBSERVE D01 | expected product=1, kg=1.25; actual product=2, kg=12,5
+FAIL | D01 barcode ambiguity must not silently pick the wrong product | Exception: Expected 1; actual 2
+FAIL | D02 sold product deletion must not block a legitimate refund | InvalidOperationException: Satıştaki 'Audit beef' ürünü bulunamadı. Stok iadesi yapılamadı.
+FAIL | D03 unit product must reject fractional refund | Exception: Invalid operation accepted
+FAIL | D04 unit product must reject fractional stock receipts | Exception: Invalid operation accepted
+FAIL | D05 debt balance must match ledger after sub-cent input | Exception: Expected 0,001; actual 0,00
+FAIL | D06 payment must reject sub-cent collections | Exception: Invalid operation accepted
+FAIL | D07 product unit change must preserve the existing stock unit | Exception: Invalid operation accepted
+FAIL | D08 cashier cannot write administrator finance records | Exception: Cashier finance mutation accepted by service
+OBSERVE D09 | headline=300,0, top-product=600,0
+FAIL | D09 partial-refund report must reconcile headline and top-product revenue | Exception: Expected 300,0; actual 600,0
+OBSERVE D10 | yesterday after today's refund: 0
+FAIL | D10 later refund must not silently erase an earlier day's sales | Exception: Expected 600; actual 0
+FAIL | D11 a customer cash sale with change must not create debt on refund | Exception: Expected 0; actual 200
+FAIL | D12 closed-session finance records cannot be silently deleted | Exception: Invalid operation accepted
+PASS | D13 actual backup can restore to a separate database
+FAIL | D14 backup validation must reject tables with incompatible column structure | Exception: Wrong-schema database was accepted as a valid backup
+PASS | D15 fresh database initialization is repeatable
+PASS | D16 partial credit refund preserves customer credit after later collection
+OBSERVE D17 | price-only label 600 / current 800 => quantity=0,75
+RESULT | passed=23 failed=13
+TEST DATA ONLY | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\Audit\bin\Debug\net10.0-windows\test-data-a0b3ec08ab9141e9ad16caf924e9861f

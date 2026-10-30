@@ -1,0 +1,52 @@
+<UserControl x:Class="KasapPOS.WPF.Views.StockLotView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Margin="20" Background="{StaticResource AppBackgroundBrush}" IsEnabled="{Binding CanEdit}">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+   <StackPanel>
+    <DockPanel><Button DockPanel.Dock="Right" Content="Yenile" Command="{Binding RefreshCommand}" Style="{StaticResource ModernButton.Outline}" Width="90" Height="38"/><TextBlock Text="Parti ve Son Tüketim" Style="{StaticResource PageTitle}"/></DockPanel>
+    <TextBlock Text="{Binding Summary}" Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
+    <TextBlock Text="{Binding ReconciliationText}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+    <Label Content="Ürün / parti ara" Style="{StaticResource ModernLabel}" Margin="0,6,0,0"/>
+    <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}" Margin="0,10,0,0" ToolTip="Ürün veya parti numarası ara"/>
+   </StackPanel>
+  </Border>
+  <DataGrid Grid.Row="1" ItemsSource="{Binding Lots}" SelectedItem="{Binding SelectedLot}" IsReadOnly="True">
+   <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers>
+    <DataTrigger Binding="{Binding IsOnHold}" Value="True"><Setter Property="Foreground" Value="#A4681D"/></DataTrigger>
+    <DataTrigger Binding="{Binding IsExpired}" Value="True"><Setter Property="Foreground" Value="#A3312C"/></DataTrigger>
+   </Style.Triggers></Style></DataGrid.RowStyle>
+   <DataGrid.Columns>
+    <DataGridTextColumn Header="Ürün" Binding="{Binding ProductName}" Width="160"/>
+    <DataGridTextColumn Header="Parti" Binding="{Binding DisplayLotNumber}" Width="160"/>
+    <DataGridTextColumn Header="Son tüketim" Binding="{Binding ExpiryText}" Width="130"/>
+    <DataGridTextColumn Header="Kalan" Binding="{Binding RemainingQuantity, StringFormat=N4}" Width="100"/>
+    <DataGridTextColumn Header="Birim" Binding="{Binding Unit}" Width="75"/>
+    <DataGridTextColumn Header="Durum" Binding="{Binding Status}" Width="160"/>
+    <DataGridTextColumn Header="Üretim" Binding="{Binding ProductionText}" Width="125"/>
+   </DataGrid.Columns>
+  </DataGrid>
+  <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" MaxHeight="320">
+   <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Text="{Binding SelectedText}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8"/>
+   <ScrollViewer Grid.Row="1" x:Name="ActionScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel>
+    <DataGrid ItemsSource="{Binding Entries}" Height="100" IsReadOnly="True" Margin="0,8,0,0">
+     <DataGrid.Columns><DataGridTextColumn Header="Tarih" Binding="{Binding Date, StringFormat=dd.MM.yyyy HH:mm}" Width="150"/><DataGridTextColumn Header="Miktar (+/−)" Binding="{Binding Quantity, StringFormat=N4}" Width="130"/><DataGridTextColumn Header="İşlem" Binding="{Binding Description}" Width="*" MinWidth="200"/></DataGrid.Columns>
+    </DataGrid>
+    <Expander Header="Kontrol / fire işlemleri" Margin="0,8,0,0"><StackPanel>
+    <Label Content="Kontrol / fire açıklaması (zorunlu)" Style="{StaticResource ModernLabel}"/>
+    <TextBox Text="{Binding ReasonText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}" Margin="0,8,0,0" ToolTip="Kontrol / kapatma açıklaması (zorunlu)"/>
+    <WrapPanel Margin="0,8,0,0">
+     <Button Content="Kontrole Al" Command="{Binding HoldCommand}" Style="{StaticResource ModernButton.Outline}" Height="36" Margin="0,0,8,0"/>
+     <Button Content="Kontrol Edildi, Satışa Aç" AutomationProperties.AutomationId="BtnLotRelease" Command="{Binding ReleaseCommand}" Style="{StaticResource ModernButton}" Height="36"/>
+    </WrapPanel>
+    <Label Content="Fire / imha miktarı (seçilen partinin birimi)" Style="{StaticResource ModernLabel}" Margin="0,10,0,0"/>
+    <TextBox Text="{Binding DisposalQuantityText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}"/>
+    <Button Content="Seçilen Partiden Fire Kaydet" AutomationProperties.AutomationId="BtnLotDispose" Command="{Binding DisposeCommand}" Style="{StaticResource ModernButton.Danger}" Height="36" Margin="0,8,0,0"/>
+    <Button Content="Yeni işlem / formu temizle" Command="{Binding ClearActionCommand}" Style="{StaticResource ModernButton.Outline}" Height="34" Margin="0,8,0,0" ToolTip="Önce geçmişi kontrol edin. Bu düğme yeni bir fire işlemi başlatır."/>
+    <TextBlock Text="İadeler kontrol edilene kadar satışa kapalıdır. STT'si geçmiş parti satışa açılamaz." Style="{StaticResource MutedText}" Margin="0,8,0,0"/>
+    </StackPanel></Expander>
+   </StackPanel></ScrollViewer></Grid>
+  </Border>
+ </Grid>
+</UserControl>

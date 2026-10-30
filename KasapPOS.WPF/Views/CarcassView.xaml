@@ -1,0 +1,265 @@
+<UserControl x:Class="KasapPOS.WPF.Views.CarcassView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="#F4EFE6" Margin="20" IsEnabled="{Binding CanEdit}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Yenile" Command="{Binding RefreshCommand}"
+                            Style="{StaticResource ModernButton.Outline}" Height="38" Width="85" Margin="0,0,8,0" />
+                    <Button Content="Formu Temizle" Command="{Binding ClearCommand}"
+                            Style="{StaticResource ModernButton.Outline}" Height="38" Width="110" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Karkas Parçalama" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="Faturalı karkas stoğunu parçalara dönüştürün; kaynak stok düşer, parçalar eklenir, fire hesaplanır." TextWrapping="Wrap"
+                               Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*" MinWidth="380" />
+                <ColumnDefinition Width="*" MinWidth="300" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Yeni parti -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,6,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Yeni Karkas Partisi" Style="{StaticResource SectionTitle}" />
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,8,0,0">
+                    <StackPanel>
+                        <CheckBox Content="Alış faturasındaki stoktan parçala" IsChecked="{Binding UseInvoiceSource}" Margin="0,4,0,8" />
+                        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}" DisplayMemberPath="DisplayText"
+                                  Style="{StaticResource ModernComboBox}" Height="36" AutomationProperties.AutomationId="CmbCarcassSource"
+                                  Visibility="{Binding UseInvoiceSource, Converter={StaticResource BoolToVisibility}}"
+                                  ToolTip="{Binding SelectedSource.DisplayText}" />
+                        <TextBlock Text="{Binding SourceSummary}" TextWrapping="Wrap" Style="{StaticResource MutedText}" Margin="0,6,0,8" />
+                    <Expander Margin="0,4,0,8" IsExpanded="False">
+                        <Expander.Header><TextBlock Text="{Binding CarcassTypeText, StringFormat=Parti bilgileri · {0}}" FontWeight="SemiBold" /></Expander.Header>
+                    <StackPanel>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,6,8">
+                            <Label Content="Parti No (boşsa otomatik)" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding BatchNumberText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.AutomationId="TxtCarcassBatchNumber"
+                                     Style="{StaticResource ModernTextBox}" Height="32" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="6,0,0,8">
+                            <Label Content="Karkas Türü *" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding CarcassTypeText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.AutomationId="TxtCarcassType"
+                                     Style="{StaticResource ModernTextBox}" Height="32" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,6,8">
+                            <Label Content="Tedarikçi" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding SupplierNameText, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding UseInvoiceSource}"
+                                     Style="{StaticResource ModernTextBox}" Height="32" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="6,0,0,8">
+                            <Label Content="Giriş Tarihi" Style="{StaticResource ModernLabel}" />
+                            <DatePicker SelectedDate="{Binding EntryDate, Mode=TwoWay}"
+                                        Height="32" VerticalContentAlignment="Center" />
+                        </StackPanel>
+
+                    </Grid>
+                        <StackPanel Margin="0,8,0,0">
+                            <Label Content="Çıktı parti no (boşsa parti numarası)" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding LotNumberText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBox}" />
+                            <UniformGrid Columns="2" Margin="0,6,0,0">
+                                <StackPanel Margin="0,0,6,0"><Label Content="Üretim (biliniyorsa)" Style="{StaticResource ModernLabel}" /><DatePicker SelectedDate="{Binding ProductionDate}" Text="{Binding ProductionDateText, UpdateSourceTrigger=PropertyChanged}" Language="tr-TR" Height="32" /></StackPanel>
+                                <StackPanel><Label Content="STT (boşsa kaynaktan)" Style="{StaticResource ModernLabel}" /><DatePicker SelectedDate="{Binding ExpiresOn}" Text="{Binding ExpiresOnText, UpdateSourceTrigger=PropertyChanged}" Language="tr-TR" Height="32" /></StackPanel>
+                            </UniformGrid>
+                            <TextBlock Text="Kaynağın bilinen STT'si uzatılamaz. Bilinmeyen tarih otomatik doldurulmaz." Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                    </Expander>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,6,0">
+                            <Label Content="Brüt Ağırlık (kg) *" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding GrossWeightText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.AutomationId="TxtCarcassGrossWeight"
+                                     Style="{StaticResource ModernTextBox}" Height="32" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="6,0,0,0">
+                            <Label Content="Maliyet (₺/kg) *" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding PurchasePricePerKgText, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding UseInvoiceSource}" ToolTip="0 ₺ maliyet, ücretsiz stok girişi olarak hesaplanır ve ortalama maliyeti düşürür."
+                                     AutomationProperties.AutomationId="TxtCarcassPricePerKg"
+                                     Style="{StaticResource ModernTextBox}" Height="32" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,12,0,0" Height="210">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                            <Button DockPanel.Dock="Right" Content="Parça Ekle" Command="{Binding AddCutCommand}"
+                                    Style="{StaticResource ModernButton.Outline}" Height="30" Width="90" />
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Parçalar" Style="{StaticResource SectionTitle}" FontSize="13" />
+                                <TextBlock Text="  (yalnızca kg ürünleri)" Style="{StaticResource MutedText}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding Cuts}" SelectedItem="{Binding SelectedCut}"
+                                  CanUserAddRows="False" CanUserDeleteRows="False" Margin="0,0,0,8">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Ürün" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <ComboBox ItemsSource="{Binding DataContext.CutProducts, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectedValuePath="Id"
+                                                      SelectedValue="{Binding ProductId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                      Height="28" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="Ağırlık (kg)" Width="105">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding WeightText, UpdateSourceTrigger=PropertyChanged}"
+                                                     AutomationProperties.AutomationId="TxtCarcassCutWeight"
+                                                     Height="28" VerticalContentAlignment="Center" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="" Width="48">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="×" ToolTip="Parçayı kaldır"
+                                                    Command="{Binding DataContext.RemoveCutCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{StaticResource ModernButton.Danger}"
+                                                    Height="26" FontSize="18" Padding="0" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+
+                    </StackPanel>
+                    </ScrollViewer>
+                    <Border Grid.Row="2" Background="{StaticResource SurfaceAltBrush}" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,2,0,0">
+                        <StackPanel>
+                            <UniformGrid Columns="2">
+                                <StackPanel><TextBlock Text="Toplam maliyet" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding TotalCost, StringFormat={}{0:N2} ₺}" FontSize="17" FontWeight="Bold" /></StackPanel>
+                                <StackPanel><TextBlock Text="Parça maliyeti" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding AllocatedCostPerKg, StringFormat={}{0:N2} ₺/kg}" FontSize="17" FontWeight="Bold" /></StackPanel>
+                            </UniformGrid>
+                            <TextBlock Text="{Binding SummaryText}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                            <Button Content="Partiyi Kaydet" Command="{Binding SaveCommand}" AutomationProperties.AutomationId="BtnSaveCarcass" Style="{StaticResource ModernButton}" Height="38" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Parti geçmişi -->
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Batches.Count, StringFormat={}{0} parti}"
+                                   Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                        <TextBlock Text="Parti Geçmişi" Style="{StaticResource SectionTitle}" />
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Batches}" SelectedItem="{Binding SelectedBatch}"
+                              IsReadOnly="True" Margin="0,0,0,10">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                        <Setter Property="Foreground" Value="#A3312C" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tarih" Binding="{Binding EntryDate, StringFormat=dd.MM.yy}" Width="88" MinWidth="88" />
+                            <DataGridTextColumn Header="Parti No" Binding="{Binding BatchNumber}" Width="165" MinWidth="165" />
+                            <DataGridTextColumn Header="Karkas" Binding="{Binding CarcassType}" Width="120" MinWidth="100" />
+                            <DataGridTextColumn Header="Brüt kg" Binding="{Binding GrossWeight, StringFormat=N2}" Width="78" MinWidth="78" />
+                            <DataGridTextColumn Header="Parça kg" Binding="{Binding CutWeight, StringFormat=N2}" Width="84" MinWidth="84" />
+                            <DataGridTextColumn Header="Durum" Binding="{Binding StatusText}" Width="112" MinWidth="112" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Background="#F2EADF" CornerRadius="8" Padding="10"
+                            BorderBrush="#E3D8C8" BorderThickness="1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="{Binding SelectedBatchTitle}" FontSize="13"
+                                       FontWeight="SemiBold" Foreground="#241F1B" />
+                            <TextBlock Grid.Row="1" Text="{Binding SelectedBatchSummary}"
+                                       Style="{StaticResource MutedText}" Margin="0,3,0,6" />
+
+                            <DataGrid Grid.Row="2" ItemsSource="{Binding BatchCuts}" IsReadOnly="True"
+                                      Height="120" Margin="0,0,0,6">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Parça" Binding="{Binding ProductName}" Width="160" MinWidth="160" />
+                                    <DataGridTextColumn Header="Kg" Binding="{Binding Weight, StringFormat=N3}" Width="82" MinWidth="82" />
+                                    <DataGridTextColumn Header="₺/kg" Binding="{Binding CostPerKg, StringFormat=N2}" Width="100" MinWidth="100" />
+                                    <DataGridTextColumn Header="Tutar" Binding="{Binding TotalCost, StringFormat={}{0:N2} ₺}" Width="120" MinWidth="120" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <StackPanel Grid.Row="3" Margin="0,0,0,6">
+                                <Label Content="İptal Nedeni" Style="{StaticResource ModernLabel}" Margin="0,0,0,3" />
+                                <TextBox Text="{Binding CancelReasonText, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource ModernTextBox}" Height="30" />
+                            </StackPanel>
+
+                            <Button Grid.Row="4" Content="Partiyi İptal Et" Command="{Binding CancelBatchCommand}"
+                                    Style="{StaticResource ModernButton.Danger}" Height="32"
+                                    IsEnabled="{Binding CanCancelBatch}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

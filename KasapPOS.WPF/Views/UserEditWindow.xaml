@@ -1,0 +1,66 @@
+﻿<Window x:Class="KasapPOS.WPF.Views.UserEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kullanıcı Bilgileri"
+        Height="590" Width="500"
+        MinHeight="520" MinWidth="460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#F4EFE6"
+        xmlns:views="clr-namespace:KasapPOS.WPF.Views">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock x:Name="TitleText" Text="Yeni Kullanıcı" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Kullanıcı adı ve parola zorunludur. Parola en az 6 karakter olmalıdır."
+                       Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,0">
+                <Label Content="Kullanıcı Adı *" Style="{StaticResource ModernLabel}" />
+                <TextBox x:Name="TxtUsername" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="38" />
+
+                <Label Content="Ad Soyad *" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                <TextBox x:Name="TxtFullName" Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="38" />
+
+                <Label Content="Rol *" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                <ComboBox ItemsSource="{Binding Roles}"
+                          DisplayMemberPath="Name"
+                          SelectedValuePath="Value"
+                          SelectedValue="{Binding SelectedRole, Mode=TwoWay}"
+                          Style="{StaticResource ModernComboBox}" />
+
+                <CheckBox Content="Kullanıcı aktif" IsChecked="{Binding IsActiveUser, Mode=TwoWay}"
+                          Margin="0,14,0,0" Foreground="#4A4038" />
+
+                <Border Background="#EEF1F4" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="PasswordHint" Text="Parola *" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="#3A5A78" />
+                        <TextBlock Text="Düzenleme sırasında boş bırakılırsa mevcut parola korunur."
+                                   Style="{StaticResource MutedText}" Margin="0,3,0,8" />
+                        <PasswordBox x:Name="TxtPassword" Style="{StaticResource ModernPasswordBox}" Height="36" />
+                        <PasswordBox x:Name="TxtPasswordConfirm" Style="{StaticResource ModernPasswordBox}"
+                                     Height="36" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="SaveButton" Content="Kaydet" Click="Save_Click"
+                    Style="{StaticResource ModernButton}" Height="40" Width="120" />
+            <Button Content="Vazgeç" Click="Cancel_Click"
+                    Style="{StaticResource ModernButton.Outline}" Height="40" Width="100" Margin="10,0,0,0" />
+        </StackPanel>
+        <views:ToastHost Grid.RowSpan="99" Grid.ColumnSpan="99" Panel.ZIndex="99" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,56,10,0" Width="372" />
+</Grid>
+</Window>

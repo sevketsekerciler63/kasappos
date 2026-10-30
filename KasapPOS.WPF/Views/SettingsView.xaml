@@ -1,0 +1,259 @@
+﻿<UserControl x:Class="KasapPOS.WPF.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="#F4EFE6" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Yeniden Yükle" Command="{Binding ReloadCommand}"
+                            Style="{StaticResource ModernButton.Outline}" Height="40" Width="110" Margin="0,0,8,0" />
+                    <Button Content="Ayarları Kaydet" Command="{Binding SaveCommand}"
+                            Style="{StaticResource ModernButton}" Height="40" Width="145" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Uygulama Ayarları" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="Şirket bilgileri, fiş ve etiket yazdırma, terazi barkodu ayarlarını yönetin."
+                               Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Şirket ve fiş -->
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Şirket Bilgileri" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="Fişin üst bölümünde görüntülenir."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,10" />
+
+                            <Label Content="Şirket Adı *" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding CompanyName, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBox}" Height="38" />
+
+                            <Label Content="Adres" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                            <TextBox Text="{Binding CompanyAddress, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBox}" Height="38" />
+
+                            <Label Content="Telefon" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                            <TextBox Text="{Binding CompanyPhone, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBox}" Height="38" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Fiş Yazdırma" Style="{StaticResource SectionTitle}" />
+
+                            <Label Content="Fiş Alt Notu" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                            <TextBox Text="{Binding ReceiptFooter, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBox}" Height="64"
+                                     AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" />
+
+                            <Label Content="Yazıcı" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                            <ComboBox ItemsSource="{Binding Printers}"
+                                      SelectedItem="{Binding SelectedPrinter, Mode=TwoWay}"
+                                      Style="{StaticResource ModernComboBox}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{Binding}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding}" Value="">
+                                                            <Setter Property="Text" Value="(Varsayılan Windows yazıcısı)" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Text="Listede görünmeyen bir yazıcı için Windows'ta varsayılan yazıcıyı kullanın."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+
+                            <CheckBox Content="Satış tamamlandığında fişi otomatik yazdır"
+                                      IsChecked="{Binding AutoPrintReceipt, Mode=TwoWay}"
+                                      Margin="0,14,0,0" Foreground="#4A4038" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Kasiyer Yetkileri" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="Kasiyerin tek satışta yapabileceği indirim, ara toplamın yüzdesi olarak sınırlandırılır. Yönetici sınırsızdır."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,10" />
+
+                            <Label Content="Kasiyer İndirim Limiti (%) *" Style="{StaticResource ModernLabel}" />
+                            <TextBox Text="{Binding CashierDiscountLimitText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.AutomationId="TxtCashierDiscountLimit"
+                                     Style="{StaticResource ModernTextBox}" Height="38" />
+                            <TextBlock Text="0 girilirse kasiyer hiç indirim yapamaz. Önerilen değer: 10."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Etiket ve terazi barkodu -->
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Etiket Yazdırma" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="Ürünler ekranındaki 'Etiket' butonu bu ölçü ve yazıcıyı kullanır. 50 × 30 mm standart kasap etiketi ölçüsüdür."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,10" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <Label Content="Genişlik (mm) *" Style="{StaticResource ModernLabel}" />
+                                    <TextBox Text="{Binding LabelWidthMmText, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.AutomationId="TxtLabelWidthMm"
+                                             Style="{StaticResource ModernTextBox}" Height="38" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <Label Content="Yükseklik (mm) *" Style="{StaticResource ModernLabel}" />
+                                    <TextBox Text="{Binding LabelHeightMmText, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.AutomationId="TxtLabelHeightMm"
+                                             Style="{StaticResource ModernTextBox}" Height="38" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Label Content="Etiket Yazıcısı" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                            <ComboBox ItemsSource="{Binding Printers}"
+                                      SelectedItem="{Binding LabelPrinterName, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="CmbLabelPrinter"
+                                      Style="{StaticResource ModernComboBox}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{Binding}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding}" Value="">
+                                                            <Setter Property="Text" Value="(Yazdırırken yazıcı seç)" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Text="Yazıcı seçilmezse etiket yazdırırken Windows yazdırma penceresi açılır."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Terazi Barkodu" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="Terazi etiketindeki 13 haneli barkodun nasıl çözümleneceğini tanımlar."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,10" />
+
+                            <Label Content="Önek (terazi kodu) *" Style="{StaticResource ModernLabel}" />
+                            <CheckBox IsChecked="{Binding ScaleAutoDetect}" Margin="0,0,0,8">
+                                <TextBlock Text="Diğer barkod biçimlerini de dene; çakışmada durdur" TextWrapping="Wrap" />
+                            </CheckBox>
+                            <TextBlock Text="Kapalıysa yalnızca aşağıda seçilen terazi biçimi kullanılır. Gerçek etiketlerle doğruladığınız biçimi seçin."
+                                       Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <TextBox Text="{Binding ScalePrefix, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBox}" Height="38" />
+
+                            <Label Content="Barkod Formatı *" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                            <TextBox Text="{Binding ScaleFormat, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBox}" Height="38" />
+                            <TextBlock Text="Kullanılabilir alanlar: {PLU:6}, {WEIGHT:5}, {PRICE:6}, {FILLER:1}. Önek ve alanlar toplamı 12 hane olmalıdır; kontrol hanesi otomatiktir."
+                                       Style="{StaticResource MutedText}" Margin="0,5,0,0" />
+
+                            <Label Content="Ağırlık Birimi" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                            <ComboBox ItemsSource="{Binding ScaleWeightUnits}"
+                                      SelectedItem="{Binding ScaleWeightUnit, Mode=TwoWay}"
+                                      Style="{StaticResource ModernComboBox}" />
+
+                            <Button Content="Formatı Dene" Command="{Binding TestScaleCommand}"
+                                    Style="{StaticResource ModernButton.Outline}" Height="36" Margin="0,12,0,0" />
+
+                            <Border Background="#f0fdf4" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Önizleme" FontSize="11" FontWeight="SemiBold" Foreground="#166534" />
+                                    <TextBlock Text="{Binding ScalePreview}" FontSize="12" Foreground="#14532d"
+                                               TextWrapping="Wrap" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Örnek Formatlar" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="• {PLU:6}{WEIGHT:5} → 2 000001 12345 (önek 2)"
+                                       Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                            <TextBlock Text="• {PLU:5}{WEIGHT:5}{FILLER:1} → 2 00001 12345 0"
+                                       Style="{StaticResource MutedText}" Margin="0,3,0,0" />
+                            <TextBlock Text="• {PLU:5}{PRICE:6} → 2 00001 012345 (fiyat kuruş)"
+                                       Style="{StaticResource MutedText}" Margin="0,3,0,0" />
+                            <TextBlock Text="Terazi barkodu doğrudan ürün barkoduyla eşleşmezse PLU kodu üzerinden ürün aranır."
+                                       Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding AppVersionText}"
+                                           AutomationProperties.AutomationId="TxtAppVersion"
+                                           Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                                <TextBlock Text="Sürüm ve Destek" Style="{StaticResource SectionTitle}" />
+                            </DockPanel>
+                            <TextBlock Text="Teknik destek için sistem bilgisi, hata kaydı ve son denetim kayıtlarını içeren bir paket oluşturun. Müşteri veritabanı pakete eklenmez."
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,10" TextWrapping="Wrap" />
+
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap">
+                                <Run Text="Veritabanı: " FontWeight="SemiBold" /><Run Text="{Binding DatabasePathText, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,3,0,0">
+                                <Run Text="Yedek klasörü: " FontWeight="SemiBold" /><Run Text="{Binding BackupFolderText, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,3,0,0">
+                                <Run Text="Destek klasörü: " FontWeight="SemiBold" /><Run Text="{Binding SupportFolderText, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,3,0,0">
+                                <Run Text="Hata kaydı: " FontWeight="SemiBold" /><Run Text="{Binding LogPathText, Mode=OneWay}" />
+                            </TextBlock>
+
+                            <WrapPanel Margin="0,12,0,0">
+                                <Button Content="Destek Paketi Oluştur" Command="{Binding CreateSupportBundleCommand}"
+                                        AutomationProperties.AutomationId="BtnCreateSupportBundle"
+                                        Style="{StaticResource ModernButton}" Height="36" Margin="0,0,8,8" />
+                                <Button Content="Destek Klasörünü Aç" Command="{Binding OpenSupportFolderCommand}"
+                                        AutomationProperties.AutomationId="BtnOpenSupportFolder"
+                                        Style="{StaticResource ModernButton.Outline}" Height="36" Margin="0,0,0,8" />
+                            </WrapPanel>
+                            <TextBlock Text="{Binding SupportStatusText}" AutomationProperties.AutomationId="TxtSupportStatus"
+                                       Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" Margin="2,10,0,0" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,103 @@
+﻿<Window x:Class="KasapPOS.WPF.Views.SupplierEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tedarikçi Bilgileri"
+        Height="660" Width="520"
+        MinHeight="560" MinWidth="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#F4EFE6"
+        xmlns:views="clr-namespace:KasapPOS.WPF.Views">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock x:Name="TitleText" Text="Yeni Tedarikçi" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Tedarikçi adı zorunludur; diğer alanlar isteğe bağlıdır."
+                       Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,0">
+                <Label Content="Tedarikçi Adı *" Style="{StaticResource ModernLabel}" />
+                <TextBox x:Name="TxtName" Text="{Binding Supplier.Name, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="38"
+                         AutomationProperties.AutomationId="TxtSupplierEditName" />
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                        <Label Content="Yetkili" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Supplier.ContactName, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource ModernTextBox}" Height="38"
+                                 AutomationProperties.AutomationId="TxtSupplierEditContact" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                        <Label Content="Telefon" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Supplier.Phone, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource ModernTextBox}" Height="38"
+                                 AutomationProperties.AutomationId="TxtSupplierEditPhone" />
+                    </StackPanel>
+                </Grid>
+
+                <Label Content="E-posta" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                <TextBox Text="{Binding Supplier.Email, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="38"
+                         AutomationProperties.AutomationId="TxtSupplierEditEmail" />
+
+                <Label Content="Adres" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                <TextBox Text="{Binding Supplier.Address, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="70"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                         AutomationProperties.AutomationId="TxtSupplierEditAddress" />
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                        <Label Content="Vergi No" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Supplier.TaxNumber, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource ModernTextBox}" Height="38"
+                                 AutomationProperties.AutomationId="TxtSupplierEditTaxNumber" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                        <Label Content="Vergi Dairesi" Style="{StaticResource ModernLabel}" />
+                        <TextBox Text="{Binding Supplier.TaxOffice, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource ModernTextBox}" Height="38"
+                                 AutomationProperties.AutomationId="TxtSupplierEditTaxOffice" />
+                    </StackPanel>
+                </Grid>
+
+                <Label Content="Notlar" Style="{StaticResource ModernLabel}" Margin="0,10,0,6" />
+                <TextBox Text="{Binding Supplier.Notes, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource ModernTextBox}" Height="60"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                         AutomationProperties.AutomationId="TxtSupplierEditNotes" />
+
+                <CheckBox Content="Tedarikçi aktif"
+                          IsChecked="{Binding Supplier.IsActive, Mode=TwoWay}"
+                          Margin="0,12,0,0" Foreground="#4A4038" IsEnabled="{Binding IsExistingSupplier}"
+                          AutomationProperties.AutomationId="ChkSupplierEditActive" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="SaveButton" Content="Kaydet" Click="Save_Click"
+                    Style="{StaticResource ModernButton}" Height="40" Width="120"
+                    AutomationProperties.AutomationId="BtnSupplierEditSave" />
+            <Button Content="Vazgeç" Click="Cancel_Click"
+                    Style="{StaticResource ModernButton.Outline}" Height="40" Width="100" Margin="10,0,0,0"
+                    AutomationProperties.AutomationId="BtnSupplierEditCancel" />
+        </StackPanel>
+        <views:ToastHost Grid.RowSpan="99" Grid.ColumnSpan="99" Panel.ZIndex="99" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,56,10,0" Width="372" />
+</Grid>
+</Window>

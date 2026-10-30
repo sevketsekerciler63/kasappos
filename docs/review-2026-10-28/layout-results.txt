@@ -1,0 +1,13 @@
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\sale-790x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\products-790x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\customers-790x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\cash-790x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\carcass-790x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\reports-790x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\sale-1150x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\products-1150x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\customers-1150x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\cash-1150x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\carcass-1150x600.png
+RENDER | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9\reports-1150x600.png
+RENDER ROOT | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\LayoutReview\bin\Debug\net10.0-windows\render-f2719323c86444e3a05efff18650b2e9

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>KasapPOS.WPF</RootNamespace>
+    <AssemblyName>KasapPOS.WPF</AssemblyName>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <InformationalVersion>1.1.0</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KasapPOS.Core\KasapPOS.Core.csproj" />
+    <ProjectReference Include="..\KasapPOS.Data\KasapPOS.Data.csproj" />
+    <ProjectReference Include="..\KasapPOS.Services\KasapPOS.Services.csproj" />
+  </ItemGroup>
+
+</Project>

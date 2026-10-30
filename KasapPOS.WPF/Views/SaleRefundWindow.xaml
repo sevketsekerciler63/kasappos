@@ -1,0 +1,120 @@
+﻿<Window x:Class="KasapPOS.WPF.Views.SaleRefundWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kısmi İade"
+        Width="880" Height="600"
+        MinWidth="760" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Background="#F4EFE6" Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Kısmi İade" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{Binding SaleInfoText}" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                <DockPanel Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Satış Tutarı" Style="{StaticResource MutedText}" />
+                        <TextBlock Text="{Binding TotalAmount, StringFormat={}{0:N2} ₺}"
+                                   FontSize="16" FontWeight="Bold" Foreground="#241F1B" />
+                    </StackPanel>
+                    <StackPanel Margin="36,0,0,0">
+                        <TextBlock Text="Önceki İade" Style="{StaticResource MutedText}" />
+                        <TextBlock Text="{Binding PreviouslyRefunded, StringFormat={}{0:N2} ₺}"
+                                   FontSize="16" FontWeight="Bold" Foreground="#8A5514" />
+                    </StackPanel>
+                    <StackPanel Margin="36,0,0,0">
+                        <TextBlock Text="İade Edilebilir Kalan" Style="{StaticResource MutedText}" />
+                        <TextBlock Text="{Binding RemainingAmount, StringFormat={}{0:N2} ₺}"
+                                   AutomationProperties.AutomationId="TxtRefundableRemaining"
+                                   FontSize="16" FontWeight="Bold" Foreground="#2E6B4F" />
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="#FBF0DC" BorderBrush="#A4681D" BorderThickness="1"
+                CornerRadius="8" Padding="12" Margin="0,0,0,10">
+            <TextBlock Text="İade edilecek miktarı yalnızca ilgili satıra yazın. Boş veya 0 olan satırlar iade edilmez. Stok, ödeme ve cari hesap otomatik düzeltilir."
+                       FontSize="11" Foreground="#8A5514" TextWrapping="Wrap" />
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
+            <DataGrid ItemsSource="{Binding Lines}"
+                      AutomationProperties.AutomationId="RefundLinesGrid"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      HeadersVisibility="Column"
+                      IsReadOnly="False"
+                      RowHeight="36"
+                      Margin="0,4,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Ürün" Binding="{Binding ProductName}" Width="*" IsReadOnly="True" />
+                    <DataGridTextColumn Header="Miktar" Binding="{Binding Quantity, StringFormat=N3}" Width="75" IsReadOnly="True" />
+                    <DataGridTextColumn Header="İade Edilen" Binding="{Binding RefundedQuantity, StringFormat=N3}" Width="80" IsReadOnly="True" />
+                    <DataGridTextColumn Header="Kalan" Binding="{Binding RemainingQuantity, StringFormat=N3}" Width="70" IsReadOnly="True" />
+                    <DataGridTextColumn Header="Birim Fiyat" Binding="{Binding UnitPrice, StringFormat={}{0:N2}}" Width="85" IsReadOnly="True" />
+                    <DataGridTemplateColumn Header="İade Miktarı" Width="105">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding RefundQuantityText, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.AutomationId="TxtRefundQuantity"
+                                         IsEnabled="{Binding CanRefund}"
+                                         Style="{StaticResource ModernTextBox}"
+                                         Height="28" Margin="2" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="İade Tutarı" Binding="{Binding RefundAmount, StringFormat={}{0:N2} ₺}" Width="105" IsReadOnly="True" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Label Content="İade Nedeni (isteğe bağlı)" Style="{StaticResource ModernLabel}" />
+                <TextBox Text="{Binding ReasonText, UpdateSourceTrigger=PropertyChanged}"
+                         AutomationProperties.AutomationId="TxtRefundReason"
+                         Style="{StaticResource ModernTextBox}" Height="36" />
+            </StackPanel>
+            <Border Grid.Column="1" Background="#ecfdf5" BorderBrush="#2E6B4F" BorderThickness="1"
+                    CornerRadius="8" Padding="14,8" Margin="12,0,0,0" VerticalAlignment="Bottom">
+                <StackPanel>
+                    <TextBlock Text="İade Tutarı" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding RefundAmountText}"
+                               AutomationProperties.AutomationId="TxtRefundAmount"
+                               FontSize="22" FontWeight="Bold" Foreground="#2E6B4F" />
+                    <TextBlock Text="{Binding RemainingAfterRefundText, StringFormat=Kalan: {0}}"
+                               Style="{StaticResource MutedText}" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="4" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Bu işlem yönetici yetkisi gerektirir ve işlem geçmişine kaydedilir."
+                       Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Content="Vazgeç" IsCancel="True"
+                    Style="{StaticResource ModernButton.Outline}" Height="42" Width="100" Margin="0,0,8,0" />
+            <Button Grid.Column="2" Content="İadeyi Tamamla"
+                    Command="{Binding ConfirmCommand}"
+                    AutomationProperties.AutomationId="BtnConfirmRefund"
+                    Style="{StaticResource ModernButton}" Height="42" Width="160" />
+        </Grid>
+    </Grid>
+</Window>

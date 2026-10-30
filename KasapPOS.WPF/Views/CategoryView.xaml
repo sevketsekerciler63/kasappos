@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="KasapPOS.WPF.Views.CategoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="#F4EFE6" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Yenile" Command="{Binding RefreshCommand}"
+                        Style="{StaticResource ModernButton.Outline}" Height="40" Width="90" />
+                <StackPanel>
+                    <TextBlock Text="Kategori Yönetimi" Style="{StaticResource PageTitle}" />
+                    <TextBlock Text="Ürün kategorilerini ekleyin, düzenleyin veya silin."
+                               Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1.5*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <Label Content="Kategori Adı *" Style="{StaticResource ModernLabel}" />
+                    <TextBox Text="{Binding NameText, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}" Height="38" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                    <Label Content="Açıklama" Style="{StaticResource ModernLabel}" />
+                    <TextBox Text="{Binding DescriptionText, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource ModernTextBox}" Height="38" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button Content="Ekle" Command="{Binding AddCommand}"
+                            Style="{StaticResource ModernButton}" Height="38" Width="75" />
+                    <Button Content="Güncelle" Command="{Binding UpdateCommand}"
+                            Style="{StaticResource ModernButton.Outline}" Height="38" Width="88" Margin="6,0,0,0"
+                            IsEnabled="{Binding HasSelectedCategory}" />
+                    <Button Content="Sil" Command="{Binding DeleteCommand}"
+                            Style="{StaticResource ModernButton.Danger}" Height="38" Width="55" Margin="6,0,0,0"
+                            IsEnabled="{Binding HasSelectedCategory}" />
+                    <Button Content="Temizle" Command="{Binding ClearCommand}"
+                            Style="{StaticResource ModernButton.Outline}" Height="38" Width="75" Margin="6,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="16,14" BorderBrush="#E3D8C8" BorderThickness="0,0,0,1">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Categories.Count, StringFormat={}{0} kategori}"
+                                   Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                        <TextBlock Text="Kategoriler" Style="{StaticResource SectionTitle}" />
+                    </DockPanel>
+                </Border>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"
+                          IsReadOnly="True" Margin="0,4,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kategori" Binding="{Binding Name}" Width="*" />
+                        <DataGridTextColumn Header="Açıklama" Binding="{Binding Description}" Width="2*" />
+                        <DataGridTextColumn Header="Ürün Sayısı" Binding="{Binding ProductCount}" Width="100" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="1" Text="Henüz kategori yok."
+                           Style="{StaticResource MutedText}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Visibility="{Binding HasCategories, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverse}" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
