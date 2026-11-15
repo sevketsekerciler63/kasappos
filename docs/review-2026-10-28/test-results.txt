@@ -39,4 +39,4 @@ PASS | D15 fresh database initialization is repeatable
 PASS | D16 partial credit refund preserves customer credit after later collection
 OBSERVE D17 | price-only label 600 / current 800 => quantity=0,75
 RESULT | passed=23 failed=13
-TEST DATA ONLY | C:\Users\PC\AppData\Local\Temp\codex-kasappos-deep-review-20261028\work\Audit\bin\Debug\net10.0-windows\test-data-a0b3ec08ab9141e9ad16caf924e9861f
+TEST DATA ONLY | <gecici-klasor>\Audit\bin\Debug\net10.0-windows\test-data-a0b3ec08ab9141e9ad16caf924e9861f

@@ -33,8 +33,9 @@ Proje kökünde:
 
 ```powershell
 .\scripts\verify.ps1
-dotnet run --project docs\refund-history-2026-10-29\ReportReview.csproj --configuration Release --artifacts-path .artifacts -- .artifacts\refund-history-review
 ```
+
+Aşağıda anlatılan 8 PNG'yi üreten tek seferlik görsel program (`ReportReview.csproj`) depodan kaldırıldı; paragraf o turun kaydıdır.
 
 Release **0 hata / 0 uyarı**. Ayrı yeni SQLite dosyalarında **63/63 kabul kontrolü** geçti: önceki 45 ve 18 tarihli iade koşulu. Kısmi/tam iade, iptal, tekrarlı iade, karma/veresiye, KDV/maliyet kuruşları, gece yarısı, rollback, değişmez kayıtlar, eski şema, tekrarlı geçiş, yedek aday yükseltmesi, CSV ve DashboardViewModel tarih filtreleri kapsanır.
 

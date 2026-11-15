@@ -245,14 +245,9 @@ Bu bilgileri beklemek mevcut denetimi engellemedi:
 ## 9. Kanıt dosyaları ve yeniden çalıştırma
 
 - `test-results.txt`: izole kaynak kopyasındaki ham 36 senaryo sonucu.
-- `probes/Program.cs`: çalıştırılan koşullar; `probes/DeepReview.csproj` güncel projeye bağlanarak yeniden çalıştırılabilir. Kaynak sürüm değişirse sonuçların da değişmesi beklenir.
 - `images/`: altı görünümün iki boyuttaki bellek çizimleri.
-- `layout-probe/`: bellek çizimlerini üreten kaynak ve yeniden çalıştırılabilir proje. Pencere göstermeden, yeni test veritabanıyla çalışır.
+- `layout-results.txt`: bu çizimlerin üretim kaydı.
 
-```powershell
-dotnet run --project docs/review-2026-10-28/probes/DeepReview.csproj --no-launch-profile
-```
-
-Beklenen mevcut sonuç: 23 geçen, 13 sağlanmayan koşul ve sıfırdan farklı çıkış kodu. Bu, araştırmanın bulgularını saklayan teşhis çalıştırıcısıdır; normal 20 kontrollü doğrulama komutunun yerine geçmez. Her senaryo yeni test veritabanı oluşturur. Fiziksel cihaz, kullanıcı hesabı ve gerçek işletme verisi kullanılmaz.
+Bu incelemede kullanılan tek seferlik çalıştırıcı projeler (`probes/`, `layout-probe/`) depodan kaldırıldı. Sağlanmayan koşullara karşılık gelen kontroller sonradan `tests/KasapPOS.Acceptance` kabul paketine alındı; güncel doğrulama için `scripts/verify.ps1` kullanılır. Görsel çıktılar için güncel araç `docs/ui-review-2026-10-28/UiReview.csproj`'dir.
 
 **Tek sonraki fiziksel adım:** D01'deki iki ürünlü barkod çakışması testini normal regresyon paketine alıp, seçilecek açık cihaz profili/çakışma reddi davranışını bu kanıtla uygulamak. Ardından bu sırayı izlemek; bütün sistemi bir kerede yeniden yazmamak.
