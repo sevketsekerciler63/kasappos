@@ -41,7 +41,9 @@ Derlenen uygulama: `.artifacts/build/bin/KasapPOS.WPF/release/KasapPOS.WPF.exe`
 **Veriler nerede durur?** Uygulama verileri tek bir dosyada tutar: `%LOCALAPPDATA%\KasapPOS\kasappos.db`. Gerçek verinize dokunmadan denemek isterseniz uygulamayı açmadan önce `KASAPPOS_DB_PATH` ortam değişkenine başka bir dosya yolu verin:
 
 ```powershell
-$env:KASAPPOS_DB_PATH = "$env:TEMP\kasappos-deneme.db"
+$denemeKlasoru = Join-Path $env:TEMP ('KasapPOS-deneme-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $denemeKlasoru | Out-Null
+$env:KASAPPOS_DB_PATH = Join-Path $denemeKlasoru 'kasappos.db'
 & ".artifacts\build\bin\KasapPOS.WPF\release\KasapPOS.WPF.exe"
 ```
 
@@ -70,4 +72,4 @@ Kontroller her değişiklikte GitHub Actions üzerinde otomatik çalışır. Bu 
 
 ## Nasıl geliştirdim?
 
-Uygulamayı yapay zekâ asistanlarıyla birlikte yazdım. Ne yapılacağına ve neyin kapsam dışı kalacağına ben karar verdim, kodun çoğunu asistan yazdı. Her değişikliği yukarıdaki otomatik kontrollerle doğruladım. Çalışma kayıtları `docs/` klasöründe.
+Uygulamayı yapay zekâ asistanlarıyla birlikte yazdım. Ne yapılacağına ve neyin kapsam dışı kalacağına ben karar verdim, kodun çoğunu asistan yazdı. GitHub Actions yukarıdaki otomatik kontrolleri çalıştırır. Çalışma kayıtları `docs/` klasöründe.
